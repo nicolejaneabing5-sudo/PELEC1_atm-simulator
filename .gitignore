@@ -3,11 +3,13 @@
 venv/
 env/
 
+
 # Python Cache
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.py[cod]
 
 # Environment Variables
 .env
