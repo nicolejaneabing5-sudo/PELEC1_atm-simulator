@@ -67,6 +67,8 @@ class Account:
         return self._balance
 
     def validate_amount(self, amount, minimum=None, action='deposit'):
+        self._reject_leading_zeros(amount)
+        
         try:
             amt = money(amount)
         except (InvalidOperation, ValueError, TypeError):
@@ -121,13 +123,8 @@ class Account:
 
     # Deposit validation
     def deposit(self, amount):
-        self._reject_leading_zeros(amount)
         amt = self.validate_amount(amount)
-        
-        if amt < money(self.min_deposit):
-            raise ATMError(f'Minimum deposit amount is {peso(self.min_deposit)}.')
-        amt = self.validate_amount(amount, MIN_DEPOSIT)
-
+    
         new_balance = self._balance + amt
         self._balance = money(new_balance)
 
