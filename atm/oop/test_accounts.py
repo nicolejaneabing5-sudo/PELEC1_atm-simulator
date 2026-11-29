@@ -58,6 +58,18 @@ class TestAccountBase(unittest.TestCase):
         with self.assertRaises(ATMError):
             self.account.withdraw(Decimal("6000.00"))
         self.assertEqual(self.account.check_balance(), initial_balance)
+        
+    def test_deposit_rejects_leading_zeros(self):
+        intial_balance = self.account.check_balance()
+        
+        for bad_amount in ["0000500", "01000.00"]:
+            with self.assertRaises(ATMError):
+                self.account.deposit(bad_amount)
+                
+        self.assertEqual(self.account.check_balance(), intial_balance)
+        
+        self.account.deposit("500.00")
+        self.assertEqual(self.account.check_balance(), Decimal("5500.00"))
 
 
 class TestSavingsAccountRules(unittest.TestCase):
@@ -86,6 +98,11 @@ class TestSavingsAccountRules(unittest.TestCase):
             
         with self.assertRaises(ATMError):
             account.withdraw(Decimal("10000.00"))
+    
+    def test_savings_rejects_leading_zeros_on_withdraw(self):
+        with self.assertRaises(ATMError):
+            self.account.withdraw("0000100")
+        self.assertEqual(self.account.check_balance(), Decimal("20000.00"))
 
 
 class TestCheckingAccountRules(unittest.TestCase):
@@ -118,6 +135,11 @@ class TestCheckingAccountRules(unittest.TestCase):
                 account.withdraw(Decimal("25000.00"))
             with self.assertRaises(ATMError):
                 account.withdraw(Decimal("1000.00"))
+                
+    def test_checking_rejects_leading_zeros_on_withdraw(self):
+        with self.assertRaises(ATMError):
+            self.account.withdraw("0000100")
+        self.assertEqual(self.account.check_balance(), Decimal("20000.00"))
 
 
 if __name__ == "__main__":

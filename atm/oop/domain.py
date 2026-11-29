@@ -72,6 +72,7 @@ class Account:
     
     # Validate withdrawal amount
     def validate_withdrawal_amount(self, amount):
+        self._reject_leading_zeros(amount)
         amt = self.validate_amount(amount)
 
         if amt < Decimal('100.00'):
@@ -89,6 +90,7 @@ class Account:
 
     # Deposit validation
     def deposit(self, amount):
+        self._reject_leading_zeros(amount)
         amt = self.validate_amount(amount)
         
         if amt < money(self.min_deposit):
@@ -110,6 +112,26 @@ class Account:
         raise NotImplementedError(
             'Subclasses must implement withdraw().'
         )
+        
+    @staticmethod
+    def _reject_leading_zeros(amount):
+        if not isinstance(amount, str):
+            return
+        
+        cleaned = amount.strip()
+        if not cleaned:
+            return
+        
+        # Strip optional leading sign so "-0000100" is also caught
+        unsigned = cleaned[1:] if cleaned[0] in "+-" else cleaned
+        integer_part = unsigned.split(".", 1)[0]
+        
+        # Reject any integer part with 2+ characters starting with '0' (e.g. "0000100", "0100")
+        # while still allowing "0" or "0.50"
+        if len(integer_part) > 1 and integer_part.startswith("0"):
+            raise ATMError(
+                "Invalid amount format. Leading zeros are not allowed."
+            )
 
 
 class SavingsAccount(Account):
