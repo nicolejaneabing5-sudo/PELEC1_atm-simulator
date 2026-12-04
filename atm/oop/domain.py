@@ -1,5 +1,5 @@
 from datetime import datetime, date
-import random
+import re
 import uuid
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
@@ -13,7 +13,7 @@ def money(value):
 
 MIN_DEPOSIT = Decimal('500')       # minimum deposit
 MIN_WITHDRAWAL = Decimal('100')    # minimum withdrawal
-STEP = Decimal('50')               # amounts must be multiples of this (no coins)
+STEP = Decimal('100')              # amounts must be multiples of this (no coins)
 
 
 def peso(value):
@@ -64,7 +64,18 @@ class Account:
     def check_balance(self):
         return self._balance
 
+    @staticmethod
+    def _reject_leading_zeros(raw):
+        """Reject inputs like '0500' or '00100'.
+        '0', '0.50' and '500' pass this check (other checks handle them)."""
+        text = str(raw).strip()
+        if re.match(r'^[+-]?0\d', text):
+            raise ATMError('Invalid amount. Leading zeros are not allowed.')
+
     def validate_amount(self, amount, minimum=None, action='deposit'):
+        # Check the RAW input first, before money() hides the zeros
+        self._reject_leading_zeros(amount)
+
         try:
             amt = money(amount)
         except (InvalidOperation, ValueError, TypeError):
