@@ -1,6 +1,25 @@
+<<<<<<< HEAD
 venv/
 .venv/
 __pycache__/
 *.py[cod]
 *.sqlite3
 *.bak
+=======
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+db.sqlite3.bak
+*.bak
+staticfiles/
+media/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+atm/oop/pin_store.json
+>>>>>>> ee651a4577c6f43a076a2ea5170ad17b19221979
