@@ -1,4 +1,5 @@
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 
@@ -6,13 +7,17 @@ from django.contrib.auth.hashers import check_password, make_password
 
 DEFAULT_PIN = "1234"
 FILE = Path(__file__).resolve().parent / "pin_store.json"
+# Vercel's project folder is read-only, so PIN changes are saved in /tmp there ohyeha.
+WRITE_FILE = Path("/tmp/pin_store.json") if os.environ.get("VERCEL") else FILE
 
 
 def _read():
-    try:
-        return json.loads(FILE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
+    for path in (WRITE_FILE, FILE):
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+    return {}
 
 
 def check(pin):
@@ -24,7 +29,7 @@ def check(pin):
 
 
 def change(new_pin):
-    FILE.write_text(
+    WRITE_FILE.write_text(
         json.dumps({"hash": make_password(new_pin), "changed": datetime.now().isoformat()}),
         encoding="utf-8",
     )

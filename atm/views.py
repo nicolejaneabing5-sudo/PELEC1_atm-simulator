@@ -9,6 +9,9 @@ from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
+from django.core.management import call_command
+from django.db.utils import OperationalError
+
 from .models import ActivityLog
 from .oop.domain import ATMError, MIN_WITHDRAWAL
 from .oop import sample_accounts as bank
@@ -22,6 +25,21 @@ LOW_BALANCE = Decimal("1000.00")
 
 MAX_LOGGED = Decimal("9999999999.99")   
 
+_db_ready = False
+
+
+def ensure_db():
+    """On Vercel the SQLite file in /tmp starts empty, so create the tables once."""
+    global _db_ready
+    if _db_ready:
+        return
+    try:
+        ActivityLog.objects.exists()
+    except OperationalError:
+        call_command("migrate", interactive=False, verbosity=0)
+    _db_ready = True
+
+
 def log(action, success=True, account="", amount=None, balance_after=None, message=""):
     """Save one row in the database so we can see what happened."""
     # A huge amount can't fit the DecimalField (SQLite wouldn't stop it, but the admin would crash). REason why i added this
@@ -32,6 +50,7 @@ def log(action, success=True, account="", amount=None, balance_after=None, messa
     if balance_after is not None and abs(Decimal(str(balance_after))) > MAX_LOGGED:
         balance_after = None
 
+    ensure_db()
     ActivityLog.objects.create(
         action=action,
         success=success,
@@ -266,6 +285,7 @@ def account_info(request):
     if not is_authenticated(request):
         return _unauthorized()
 
+    ensure_db()
     # newest login is the current one, so the one before it is the "last login"
     logins = list(
         ActivityLog.objects.filter(action="PIN", success=True, message__startswith="Correct PIN")
