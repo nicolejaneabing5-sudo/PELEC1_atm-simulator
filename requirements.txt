@@ -2,3 +2,6 @@
 Django==6.1.3
 sqlparse==0.6.1
 tzdata==2026.6
+whitenoise
+dj-database-url
+psycopg[binary]
