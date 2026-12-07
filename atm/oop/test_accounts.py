@@ -83,7 +83,7 @@ class TestSavingsAccountRules(unittest.TestCase):
         account = SavingsAccount("9017", Decimal("100000.00"))
         for _ in range(5):
             account.withdraw(Decimal("10000.00"))
-        account._daily_date = date.today() - timedelta(days=1)  # pretend it's tomorrow
+        account._daily_date = date.today() - timedelta(days=1)  # pretend it's tomorrow hahahha
         self.assertEqual(account.withdrawn_today, Decimal("0.00"))
         account.withdraw(Decimal("10000.00"))  # allowed again
 

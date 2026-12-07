@@ -1,5 +1,5 @@
 (function () {
-  var SOUND_ON = false;   // set to false to turn all sound effects off
+  var SOUND_ON = false;   
 
   var root = document.getElementById('abcCardInsert');
   if (!root) return;
@@ -17,7 +17,6 @@
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, fast ? 120 : ms); }); };
   var maxDy = function () { return card.offsetHeight + 50; };
 
-  /* ---------- sound effects (synthesized, no files needed) ---------- */
   var AC = window.AudioContext || window.webkitAudioContext, ctx = null;
 
   function audio() {
@@ -61,7 +60,6 @@
   function playThunk() { tone(140, 0, 0.14, 0.4, 55); }                       // card seats in the reader
   function playBeep() { tone(1400, 0, 0.12, 0.18); tone(1850, 0.15, 0.2, 0.18); }   // card accepted
 
-  /* ---------- card movement ---------- */
   function moveCard(px, ms) {
     card.style.transition = ms ? 'transform ' + ms + 'ms cubic-bezier(.4,0,.2,1)' : 'none';
     card.style.transform = 'translateY(' + (-px) + 'px)';

@@ -1,4 +1,3 @@
-/* Uses your design tokens: --navy, --red, --gold, --text, --muted (with fallbacks) */
 .abc-ci {
     --ci-navy: var(--navy, #141f3b);
     --ci-red: var(--red, #ec1c24);
