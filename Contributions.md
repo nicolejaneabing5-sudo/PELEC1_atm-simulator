@@ -2,58 +2,62 @@ MEMBER CONTRIBUTIONS
 
 ![Groupmates](members/members.jpeg.jpeg)
 
+MEMBER CONTRIBUTIONS
+
 1. Abing
 
-- Created the GitHub repository and initialized the Django project and framework.
-- Developed the card insertion and removal functionality using HTML, CSS, and JavaScript.
-- Implemented account validation and improved transaction validation to ensure proper handling of user inputs.
-- Fixed and enhanced deposit, withdrawal, and new transaction functionalities, resolving errors in the system.
-- Improved the ATM dashboard by adding quick amount buttons and a menu drawer with Account Information, Withdrawal Limits, Change PIN, Help, and Logout.
-- Developed the Change PIN feature, established system notifications, and refined related business logic in `domain.py` and other files.
-- Conducted system testing, debugging, frontend-backend integration, and assisted with the final system preparation and deployment.
+- Established the project's GitHub repository, initialized the Django framework, and structured the initial application architecture.
+- Designed and implemented the ATM card insertion and removal functionality using HTML, CSS, and JavaScript.
+- Implemented account validation and strengthened transaction validation to ensure accurate input handling and prevent invalid transactions.
+- Developed, debugged, and enhanced core ATM operations, including deposits, withdrawals, and transaction processing.
+- Improved the ATM dashboard by integrating quick amount selection buttons and a navigation drawer featuring Account Information, Withdrawal Limits, Change PIN, Help, and Logout.
+- Developed the Change PIN functionality, implemented system notifications, and enhanced the supporting business logic in `domain.py` and other application components.
+- Conducted system testing, troubleshooting, and frontend-backend integration while contributing to final system refinement and deployment preparation.
 
 2. Beran
 
-- Implemented input validation logic within the classes to reject zero or negative amounts, non-numeric inputs, and overdrafts without modifying account balances when transactions fail.
-- Created the `ATMService` class to manage active accounts and handle session states.
-- Added sample accounts and transactions, along with unit tests covering standard transaction flows and edge cases, including overdrafts, transaction limits, and minimum balance requirements.
-- Developed Django views to instantiate predefined accounts with starting balances through `ATMService`.
-- Strengthened backend validation to detect invalid amounts, non-numeric inputs, and transaction limit violations while providing appropriate error messages.
-- Implemented Django view endpoints to handle frontend deposit and withdrawal requests through `ATMService`.
-- Updated deposit and withdrawal logic to accommodate minimum and maximum transaction requirements.
-- Conducted various backend tests to verify transaction processing, validation, and system behavior.
+- Implemented transaction validation within the account classes to prevent invalid operations, including zero or negative amounts, non-numeric inputs, and overdrafts, while ensuring account balances remain unchanged when transactions fail.
+- Designed and developed the `ATMService` class to manage active accounts, coordinate ATM operations, and handle user session states.
+- Prepared sample account records and transaction data to support system demonstration and testing.
+- Developed unit tests covering standard transaction operations and various edge cases, including overdrafts, transaction limits, and minimum balance requirements.
+- Integrated the backend account management system with Django by developing views that initialize predefined accounts and starting balances through `ATMService`.
+- Implemented Django view endpoints to process frontend deposit and withdrawal requests and connect user interactions with the backend transaction logic.
+- Enhanced backend validation to detect invalid transaction amounts, non-numeric inputs, and transaction limit violations while providing appropriate error messages.
+- Refined deposit and withdrawal processing to enforce minimum and maximum transaction requirements.
+- Performed backend testing to verify transaction accuracy, validation rules, account balance updates, and overall system behavior.
 
 3. Cardona
 
-- Implemented the base `Account` class with its corresponding attributes and developed the `Transaction` class to represent transaction details.
-- Developed the `SavingsAccount` and `CheckingAccount` classes, including overridden withdrawal methods with account-specific withdrawal conditions.
-- Managed temporary transaction history lists in memory and implemented deposit and withdrawal processing.
-- Passed account and transaction data to Django templates and reviewed the related code.
-- Ensured that `Transaction` objects are properly appended to the active session history and cleared when the session is locked.
-- Updated and refined deposit and withdrawal logic, including minimum and maximum transaction requirements.
-- Reviewed and tested the account and transaction functionalities to ensure proper integration with the ATM service and accurate transaction processing.
+- Designed and implemented the foundational `Account` class, defining the essential account attributes and methods required for account management.
+- Developed the `Transaction` class to organize and represent transaction information, including relevant transaction details.
+- Created the `SavingsAccount` and `CheckingAccount` subclasses using object-oriented inheritance and method overriding to implement account-specific withdrawal conditions.
+- Implemented deposit and withdrawal processing and managed temporary transaction history records in memory.
+- Integrated account and transaction information with Django templates to make backend data accessible to the frontend.
+- Implemented session-based transaction history management, ensuring that `Transaction` objects are properly recorded in the active session and cleared when the session is locked.
+- Refined deposit and withdrawal operations to support minimum and maximum transaction requirements and maintain consistency across account types.
+- Reviewed and tested account management and transaction processing functionalities to ensure compatibility with `ATMService` and proper integration with the overall system.
 
 4. Dablo
 
-- Developed the HTML and CSS templates for the All Transactions History modal (View All popup screen).
-- Started drafting modal templates for transaction success notifications.
-- Added popup interfaces for balance inquiries, displaying the total Savings and Checking account balances.
-- Implemented transaction history displays arranged from newest to oldest.
-- Developed receipt history displays for completed transactions and when previously recorded transactions are viewed.
-- Reviewed and checked the codes to identify possible errors, inconsistencies, and issues that needed correction.
-- Monitored and documented code changes, updates, and individual member contributions.
+- Designed and developed the HTML and CSS templates for the All Transactions History modal, providing users with an interface to view their complete transaction records.
+- Drafted modal layouts for transaction success notifications to provide clear feedback after completed operations.
+- Developed popup interfaces for balance inquiries, displaying the available Savings and Checking account balances.
+- Implemented transaction history displays with chronological ordering, presenting the most recent transactions first.
+- Created receipt history interfaces for completed transactions, allowing users to review previously recorded transaction details.
+- Reviewed frontend and backend code to identify potential errors, inconsistencies, and integration issues requiring correction.
+- Monitored and documented project modifications, code updates, and individual member contributions to maintain organized project records.
 
 5. Illustrisimo
 
-- Created the initial system prototype.
-- Developed the HTML layout and CSS styling for the PIN Login Screen.
-- Added JavaScript functionality to handle PIN keypad button interactions and finalized the CSS and JavaScript for PIN entry.
-- Developed the Main Dashboard using HTML, CSS, and JavaScript, including Savings and Checking account cards, transaction logs with account-switching functionality, and a new transaction panel with quick amount buttons.
-- Implemented the Lock Session button to clear session data and safely redirect users to the PIN Login Screen.
-- Integrated the OOP folder and utilized the existing logic to run the frontend functionality with JavaScript.
-- Updated system logic and related files, conducted testing to identify and resolve errors.
--Transferred the test account implementation to `test.py`.
-
+- Developed the initial system prototype, establishing the foundation for the ATM simulator's user interface and overall layout.
+- Designed and implemented the PIN Login Screen using HTML and CSS.
+- Developed JavaScript functionality for PIN keypad interactions, enabling users to enter their PIN through on-screen buttons.
+- Designed and developed the Main Dashboard using HTML, CSS, and JavaScript, incorporating Savings and Checking account cards, transaction logs with account-switching functionality, and a new transaction panel with quick amount buttons.
+- Implemented the Lock Session functionality to clear session data and redirect users to the PIN Login Screen when ending an active session.
+- Integrated the existing Object-Oriented Programming (OOP) components and utilized the implemented business logic to support frontend functionality through JavaScript.
+- Updated system logic and related project files while conducting tests to identify and resolve functionality and interface issues.
+- Organized and transferred the test account implementation into `test.py` to separate test account configurations from the main application code.
+- Refined and tested the developed interface and its related functionalities to improve consistency and ensure proper operation within the system.
 
 OOP Implementation Summary — ABC Bank ATM Simulator
 
